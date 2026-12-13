@@ -1,9 +1,9 @@
-name: GameScreenTranslator 4.2 PRO - Build from ZIP
+name: GameScreenTranslator 4.2.2 PRO - Build from ZIP
 
 on:
   push:
     paths:
-      - 'GameScreenTranslator-v4.2-PRO-UPDATED.zip'
+      - 'GameScreenTranslator-v4.2.2-PRO-UPDATED.zip'
   workflow_dispatch:
 
 permissions:
@@ -54,7 +54,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE="GameScreenTranslator-v4.2-PRO-UPDATED.zip"
+          ZIP_FILE="GameScreenTranslator-v4.2.2-PRO-UPDATED.zip"
           test -s "$ZIP_FILE"
           mkdir -p extracted
           unzip -q "$ZIP_FILE" -d extracted
@@ -86,7 +86,7 @@ jobs:
           "$BT/apksigner" verify --verbose "$APK"
           "$BT/zipalign" -c -v 4 "$APK"
           BADGING="$("$BT/aapt" dump badging "$APK")"
-          echo "$BADGING" | grep -F "package: name='com.personal.gametranslator.pro' versionCode='17' versionName='4.2 PRO'"
+          echo "$BADGING" | grep -F "package: name='com.personal.gametranslator.pro' versionCode='19' versionName='4.2.2 PRO'"
           echo "$BADGING" | grep -F "sdkVersion:'26'"
           echo "$BADGING" | grep -F "targetSdkVersion:'34'"
           sha256sum "$APK" | tee apk-sha256.txt
@@ -95,7 +95,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: GameScreenTranslator-4.2-PRO-diagnostics
+          name: GameScreenTranslator-4.2.2-PRO-diagnostics
           path: |
             build.log
             apk-sha256.txt
@@ -106,7 +106,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: GameScreenTranslator-4.2-PRO-APK
+          name: GameScreenTranslator-4.2.2-PRO-APK
           path: extracted/**/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
