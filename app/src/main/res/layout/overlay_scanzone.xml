@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scanZoneContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:background="#AA059669"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="OCR SCAN ZONE (Drag / Resize)"
+        android:textColor="#FFFFFF"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btnScanResizeHandle"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="bottom|end"
+        android:gravity="bottom|end"
+        android:padding="4dp"
+        android:text="◢"
+        android:textColor="#34D399"
+        android:textSize="14sp" />
+</FrameLayout>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="2dp">
+
+    <TextView
+        android:id="@+id/btnTranslateBubble"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:background="@drawable/bubble_bg"
+        android:gravity="center"
+        android:text="AUTO"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btnToggleLock"
+        android:layout_width="40dp"
+        android:layout_height="34dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/subtitle_bg"
+        android:gravity="center"
+        android:text="🔒"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/btnReader"
+        android:layout_width="40dp"
+        android:layout_height="34dp"
+        android:layout_marginTop="3dp"
+        android:background="@drawable/subtitle_bg"
+        android:gravity="center"
+        android:text="📖"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/btnTogglePause"
+        android:layout_width="40dp"
+        android:layout_height="34dp"
+        android:layout_marginTop="3dp"
+        android:background="@drawable/subtitle_bg"
+        android:gravity="center"
+        android:text="👁️"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/btnHistory"
+        android:layout_width="40dp"
+        android:layout_height="34dp"
+        android:layout_marginTop="3dp"
+        android:background="@drawable/subtitle_bg"
+        android:gravity="center"
+        android:text="📜"
+        android:textSize="11sp" />
+</LinearLayout>

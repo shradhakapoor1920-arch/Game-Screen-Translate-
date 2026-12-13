@@ -1,0 +1,21 @@
+GameScreenTranslator 4.2.2 PRO — GitHub ZIP Build Guide
+
+1. GitHub Repository ထဲက .github/workflows/android.yml ကို GITHUB_BUILD_FROM_ZIP-v4.yml အကြောင်းအရာနဲ့ အစားထိုးပြီး Commit လုပ်ပါ။
+2. GameScreenTranslator-v4.2.2-PRO-UPDATED.zip ကို Repository ROOT ထဲ Upload/Replace လုပ်ပြီး Commit လုပ်ပါ။
+3. Actions tab > "GameScreenTranslator 4.2.2 PRO - Build from ZIP" ကိုဖွင့်ပါ။
+4. အောင်မြင်ပါက GameScreenTranslator-4.2.2-PRO-APK Artifact ကို Download လုပ်ပါ။
+
+ဒီ Version မှာ:
+- Google Cloud Project ID input ကို ဖယ်ရှားထားသည်။
+- Primary / Backup API Key သုံးခုအထိ ထည့်နိုင်သည်။
+- ယခင် Version မှ encrypted API Keys များကို first-read migration ဖြင့် ထိန်းသိမ်းရန် ပြင်ဆင်ထားသည်။
+- Default models: gemini-3.8-flash / gemini-3.5-flash-lite။
+- ယခင် default 2.5 model settings များကို အလိုအလျောက် ပြောင်းသည်။ Custom model setting များကို မပြောင်းပါ။
+- Version 4.2.2 PRO / code 19။
+
+အရေးကြီး:
+- API Key ကို Google AI Studio မှယူပါ။ API Key ကို Chat သို့မဟုတ် GitHub repository ထဲ မတင်ပါနှင့်။
+- API Key သည် Google Cloud Project နှင့် ချိတ်ထားပြီးသားဖြစ်သောကြောင့် Project ID မလိုပါ။
+- Quota သီးခြားရရန် မတူညီသော Cloud Project မှ Key များကိုသာ သုံးပါ။
+- Android က signature conflict ပြပါက အဟောင်း App ကို မဖြုတ်ပါနှင့်၊ app data မရှင်းပါနှင့်။ အရင်ဆုံး screenshot ပို့ပါ။
+- Build PASS နှင့် Device PASS ကို သီးခြားစစ်ဆေးပါ။
