@@ -99,6 +99,8 @@ class TranslatorService : Service() {
     private var btnReader: TextView? = null
     private var btnTogglePause: TextView? = null
     private var btnHistory: TextView? = null
+    private var btnMoreControls: TextView? = null
+    private var extraControlsShown = false
 
     private var tvHistoryContent: TextView? = null
     private var tvReaderContent: TextView? = null
@@ -112,6 +114,7 @@ class TranslatorService : Service() {
     private var mediaProjection: MediaProjection? = null
     private var virtualDisplay: VirtualDisplay? = null
     private var imageReader: ImageReader? = null
+    private var lastFrameBitmap: Bitmap? = null
 
     private var screenWidth = 1080
     private var screenHeight = 1920
@@ -444,6 +447,7 @@ class TranslatorService : Service() {
         btnReader = controlsView?.findViewById(R.id.btnReader)
         btnTogglePause = controlsView?.findViewById(R.id.btnTogglePause)
         btnHistory = controlsView?.findViewById(R.id.btnHistory)
+        btnMoreControls = controlsView?.findViewById(R.id.btnMoreControls)
 
         controlsParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -694,6 +698,25 @@ class TranslatorService : Service() {
                 scanZoneView?.visibility = if (useScanZone) View.VISIBLE else View.GONE
             }
             windowManager.updateViewLayout(subtitleView, params)
+            if (isLocked) {
+                // Locking is the user's "translate now" action, as the hint text promises.
+                if (isPaused) {
+                    isPaused = false
+                    btnTogglePause?.text = "👁️"
+                }
+                lastOcrKey = ""
+                pendingOcrKey = ""
+                serviceScope.launch { captureAndTranslate(force = true) }
+            }
+        }
+
+        btnMoreControls?.setOnClickListener {
+            extraControlsShown = !extraControlsShown
+            val visibility = if (extraControlsShown) View.VISIBLE else View.GONE
+            btnReader?.visibility = visibility
+            btnTogglePause?.visibility = visibility
+            btnHistory?.visibility = visibility
+            btnMoreControls?.text = if (extraControlsShown) "✕" else "⋮"
         }
 
         btnReader?.setOnClickListener {
@@ -802,11 +825,19 @@ class TranslatorService : Service() {
                 } finally {bitmap.recycle()}
             }
             val ocr=scan()
+            if(!obtained && force && reader===imageReader && !isPaused && isLocked) {
+                Toast.makeText(this,"Screen capture not ready yet. Tap AUTO to retry.",Toast.LENGTH_SHORT).show()
+            }
             if(!obtained || reader!==imageReader || isPaused || !isLocked)return
             if (ocr == null || ocr.body.isBlank()) {
                 lastOcrKey = ""
                 pendingOcrKey = ""
-                if (isLocked) subtitleView?.visibility = View.GONE
+                if (force && currentFormattedText.isBlank()) {
+                    tvTranslatedText?.text = "⚠️ No text found in the scan area. Move the box over the text, or turn off Custom scan zone."
+                    subtitleView?.visibility = View.VISIBLE
+                } else if (isLocked) {
+                    subtitleView?.visibility = View.GONE
+                }
                 return
             }
 
@@ -911,7 +942,12 @@ class TranslatorService : Service() {
     }
 
     private suspend fun captureFrame(reader: ImageReader): Bitmap? = withContext(Dispatchers.Default) {
-        val image = reader.acquireLatestImage() ?: return@withContext null
+        // A static screen produces no new MediaProjection frame, so
+        // acquireLatestImage() returns null after the first frame is consumed.
+        // Fall back to the last captured frame instead of silently doing nothing.
+        val image = reader.acquireLatestImage()
+            ?: return@withContext lastFrameBitmap?.takeIf { !it.isRecycled }
+                ?.copy(Bitmap.Config.ARGB_8888, false)
         try {
             val screenWidth=image.width
             val screenHeight=image.height
@@ -927,7 +963,7 @@ class TranslatorService : Service() {
                 Bitmap.Config.ARGB_8888
             )
             var retained=false
-            try {
+            val result = try {
                 fullBitmap.copyPixelsFromBuffer(buffer)
                 if (paddedWidth == screenWidth) {
                     retained=true
@@ -938,6 +974,9 @@ class TranslatorService : Service() {
             } finally {
                 if(!retained)fullBitmap.recycle()
             }
+            lastFrameBitmap?.recycle()
+            lastFrameBitmap = result.copy(Bitmap.Config.ARGB_8888, false)
+            result
         } finally {
             image.close()
         }
@@ -1022,6 +1061,8 @@ class TranslatorService : Service() {
         ocrHelper.close()
         autoWatchJob?.cancel()
         virtualDisplay?.release()
+        lastFrameBitmap?.recycle()
+        lastFrameBitmap = null
         imageReader?.close()
         mediaProjection?.unregisterCallback(projectionCallback)
         mediaProjection?.stop()
