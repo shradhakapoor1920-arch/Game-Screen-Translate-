@@ -99,6 +99,8 @@ class TranslatorService : Service() {
     private var btnReader: TextView? = null
     private var btnTogglePause: TextView? = null
     private var btnHistory: TextView? = null
+    private var btnMoreControls: TextView? = null
+    private var extraControlsShown = false
 
     private var tvHistoryContent: TextView? = null
     private var tvReaderContent: TextView? = null
@@ -445,6 +447,7 @@ class TranslatorService : Service() {
         btnReader = controlsView?.findViewById(R.id.btnReader)
         btnTogglePause = controlsView?.findViewById(R.id.btnTogglePause)
         btnHistory = controlsView?.findViewById(R.id.btnHistory)
+        btnMoreControls = controlsView?.findViewById(R.id.btnMoreControls)
 
         controlsParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -705,6 +708,15 @@ class TranslatorService : Service() {
                 pendingOcrKey = ""
                 serviceScope.launch { captureAndTranslate(force = true) }
             }
+        }
+
+        btnMoreControls?.setOnClickListener {
+            extraControlsShown = !extraControlsShown
+            val visibility = if (extraControlsShown) View.VISIBLE else View.GONE
+            btnReader?.visibility = visibility
+            btnTogglePause?.visibility = visibility
+            btnHistory?.visibility = visibility
+            btnMoreControls?.text = if (extraControlsShown) "✕" else "⋮"
         }
 
         btnReader?.setOnClickListener {
